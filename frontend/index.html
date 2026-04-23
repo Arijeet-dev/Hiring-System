@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI HIRING SYSTEM</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar glass">
+            <div class="sidebar-header">
+                <div class="logo-icon">⚡</div>
+                <h2 class="logo-text">AI HIRING SYSTEM</h2>
+            </div>
+            <nav class="nav-menu">
+                <button class="nav-item active" data-target="predictor">
+                    <span class="icon">🔮</span>
+                    <span class="label">Predictor Engine</span>
+                </button>
+                <button class="nav-item" data-target="database">
+                    <span class="icon">📁</span>
+                    <span class="label">Candidates Data</span>
+                </button>
+                <button class="nav-item" data-target="statistics">
+                    <span class="icon">📊</span>
+                    <span class="label">System Statistics</span>
+                </button>
+            </nav>
+            <div class="sidebar-footer">
+                <div class="status-indicator">
+                    <span class="dot"></span>
+                    <span>System Active</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="content-header">
+                <h1 id="pageTitle" class="gradient-text">AI Based Predictor</h1>
+                <p id="pageSubtitle" class="subtitle">Next-gen candidate screening engine</p>
+            </header>
+
+            <div class="content-body">
+                <!-- Predictor Section -->
+                <section id="predictor" class="tab-content active">
+                    <div class="dashboard-grid">
+                        <div class="card glass">
+                            <h3>Candidate Profile</h3>
+                            <form id="predictionForm">
+                                <div class="form-group">
+                                    <label>Full Name</label>
+                                    <input type="text" id="name" placeholder="e.g. John Doe" value="John Doe">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Education</label>
+                                        <select id="education">
+                                            <option value="High School">High School</option>
+                                            <option value="Bachelor's" selected>Bachelor's</option>
+                                            <option value="Master's">Master's</option>
+                                            <option value="PhD">PhD</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Experience (Years)</label>
+                                        <input type="number" id="experience" value="5">
+                                    </div>
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Projects</label>
+                                        <input type="number" id="projects" value="8">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Expected Salary ($)</label>
+                                        <input type="number" id="salary" value="85000">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>Job Role</label>
+                                        <input type="text" id="jobRole" placeholder="e.g. Data Scientist" value="Software Engineer">
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <label>Skills</label>
+                                    <textarea id="skills">Python, SQL, Machine Learning</textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>Certifications</label>
+                                    <textarea id="certifications">AWS Certified</textarea>
+                                </div>
+                                <button type="submit" class="btn-primary">Analyze Candidate</button>
+                            </form>
+                        </div>
+
+                        <div class="card glass result-section" id="resultContainer">
+                            <h3>Analysis Result</h3>
+                            <div id="placeholder" class="placeholder-content">
+                                <div class="icon">🤖</div>
+                                <p>Ready for neural analysis</p>
+                            </div>
+                            <div id="resultCard" class="result-content hidden">
+                                <div id="statusBadge" class="status-badge">Hire</div>
+                                <div class="confidence-container">
+                                    <div style="font-size: 0.95rem; color: var(--text-secondary); margin-bottom: 5px; font-weight: 600;">AI Confidence Score</div>
+                                    <span class="value" id="confidenceValue">0%</span>
+                                    <div class="progress-bar">
+                                        <div id="confidenceBar" class="progress-fill"></div>
+                                    </div>
+                                    <div style="font-size: 0.85rem; color: var(--accent-primary); margin-top: 15px; font-weight: 600;">Model Used: Support Vector Machine (SVC)</div>
+                                </div>
+                                <p id="summaryText" class="analysis-summary"></p>
+                                <button id="saveCandidateBtn" class="btn-primary" style="margin-top: 15px; background: linear-gradient(90deg, #10B981, #059669);">Save Candidate to Database</button>
+                            </div>
+                            <div id="loader" class="loader hidden">
+                                <div class="spinner"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Database Section -->
+                <section id="database" class="tab-content">
+                    <div class="card glass">
+                        <div class="table-header">
+                            <h3>Candidates Data</h3>
+                            <button id="refreshData" class="btn-small">Refresh Data</button>
+                        </div>
+                        <div class="table-wrapper">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Name</th>
+                                        <th>Education</th>
+                                        <th>Exp</th>
+                                        <th>Salary</th>
+                                        <th>Decision</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="dataBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Statistics Section -->
+                <section id="statistics" class="tab-content">
+                    <div class="dashboard-grid">
+                        <div class="card glass">
+                            <h3>Model Performance Overview</h3>
+                            <div class="stats-viz-container">
+                                <div class="viz-item">
+                                    <h4>Accuracy Comparison</h4>
+                                    <img src="/model_comparison.png" alt="Model Comparison" class="stats-image">
+                                    <div class="accuracy-metrics" id="accuracyMetrics">
+                                        <!-- Will be populated by JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="card glass">
+                            <h3>Confusion Matrix</h3>
+                            <div class="stats-viz-container">
+                                <div class="viz-item">
+                                    <h4>Best Model Results</h4>
+                                    <img src="/confusion_matrix.png" alt="Confusion Matrix" class="stats-image">
+                                    <p class="viz-caption">This matrix shows the true positives, false positives, true negatives, and false negatives for our Support Vector Machine (SVC) model.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>
